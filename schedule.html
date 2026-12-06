@@ -9,7 +9,7 @@ body{background:#e9ebee;font-family:"Noto Sans JP",sans-serif;color:#1F2933;padd
 h1{font-size:30px;font-weight:700;letter-spacing:.04em}
 .lead{font-size:13px;color:var(--gray);margin-top:10px;letter-spacing:.03em;line-height:1.7}
 .lead b{color:var(--navy);font-weight:700}
-.gantt{margin-top:16px;display:grid;grid-template-columns:64px 334px repeat(13,60px);grid-auto-rows:20px;font-size:11.5px}
+.gantt{margin-top:16px;display:grid;grid-template-columns:64px 304px repeat(77,10.5px);grid-auto-rows:20px;font-size:11.5px}
 .gantt>div{display:flex;align-items:center}
 .mh{background:var(--navy2);color:#fff;justify-content:center;font-weight:700;font-size:13px;border-right:1px solid #fff}
 .wk{background:var(--card);justify-content:center;font-size:10px;color:#4B5563;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -19,17 +19,22 @@ h1{font-size:30px;font-weight:700;letter-spacing:.04em}
 .cell.mb{border-right:1px solid #9aa3ad}
 .bar{z-index:2;margin:4px 2px;height:12px;border-radius:2px;background:var(--navy2)}
 .bar.c{background:var(--blue)}
-.tag{z-index:3;margin:2px 3px;height:16px;border-radius:3px;font-size:10.5px;font-weight:700;justify-content:center;white-space:nowrap}
+.tag{z-index:3;margin:2px 0;height:16px;border-radius:3px;font-size:10.5px;font-weight:700;justify-content:center;white-space:nowrap}
 .tp{border:1.5px solid var(--green);background:#fff;color:var(--green)}
 .fd{background:var(--orange);color:#fff}
+.nt{z-index:3;font-size:10.5px;color:var(--navy);white-space:nowrap;padding:0 4px;font-weight:500}
+.nt.l{justify-content:flex-end}
+.bar.f{background:var(--orange)}
 .key{background:#C2410C;color:#fff;letter-spacing:.04em}
 .hol{z-index:4;background:repeating-linear-gradient(45deg,#eef0f3 0 6px,#e3e6ea 6px 12px);justify-content:center;writing-mode:vertical-rl;letter-spacing:.3em;font-size:12px;font-weight:700;color:#6B7280}
 .legend{position:absolute;left:52px;bottom:40px;display:flex;gap:30px;font-size:11.5px;align-items:center}
 .legend i{display:inline-block;width:34px;height:11px;background:var(--navy2);vertical-align:middle;margin-right:7px;border-radius:2px}
 .legend i.c{background:var(--blue)}
+.legend i.f{background:var(--orange)}
 .legend b{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:3px;margin-right:7px}
 .legend b.tp{border:1.5px solid var(--green)}
 .legend b.fd{border:1.5px solid var(--orange)}
+.legend b.dr{border:1.5px solid var(--orange);color:var(--orange)}
 .legend b.key{border:1.5px solid #C2410C}
 .note{position:absolute;left:52px;bottom:16px;font-size:10.5px;color:#4B5563}
 .foot{position:absolute;right:52px;bottom:16px;font-size:10px;color:#9aa3ad;font-family:Inter,"Noto Sans JP",sans-serif;letter-spacing:.06em}
@@ -39,52 +44,56 @@ h1{font-size:30px;font-weight:700;letter-spacing:.04em}
   <p class="lead">12月6日更新。<b>年内に情報設計とデザインコンセプトまで</b>終え、1月にビジュアルデザインをFIXして実装に進み、<b>2/1（月）に公開</b>します。</p>
   <div class="gantt" id="g"></div>
   <div class="legend">
-    <span><i></i>unouタスク</span><span><i class="c"></i>ポピンズシッター様タスク（FB・確認・検収）</span>
-    <span><b class="tp">✓①</b>タッチポイント（MTG）</span><span><b class="fd">提出</b>提出・FIX</span><span><b class="key">撮影</b>確定日</span>
+    <span><i></i>unouタスク</span><span><i class="c"></i>ポピンズシッター様（お打ち合わせ・ご提案・確認・検収）</span>
+    <span><i class="f"></i>デザインFIX</span><span><b class="key">12/23</b>撮影・公開</span>
   </div>
-  <p class="note">※ 各週の表記は週の月曜日です。</p>
+  <p class="note">※ 週の表記は月曜日の日付です。「12/10 or 12/11」のように2日を併記しているものは、どちらかの日で調整します。</p>
   <div class="foot">unou inc.｜株式会社ポピンズシッター 御中</div>
 </div>
 <script>
-// weeks (Mon): 0=11/9 1=11/16 2=11/23 3=11/30 4=12/7 5=12/14 6=12/21 7=12/28 8=1/4 9=1/11 10=1/18 11=1/25 12=2/1
-const months=[["11月",4],["12月",4],["2027年1月",4],["2月",1]];
-const weeks=["9日","16日","23日","30日","7日","14日","21日","28日","4日","11日","18日","25日","1日"];
-const monthEnd=[3,7,11];
-// [category, label, bars[[s,e,client?]], tags[[w,text,class]]]
+const D0=new Date(2026,10,23);const DW=10.5;
+const d=t=>{const[m,dd]=t.split('/').map(Number);return Math.round((new Date(m>=11?2026:2027,m-1,dd)-D0)/864e5);};
+const weeks=["23日","30日","7日","14日","21日","28日","4日","11日","18日","25日","1日"];
+const months=[["11月",2],["12月",4],["2027年1月",4],["2月",1]];
+const monthEnd=[1,5,9];
+// [category, label, bars[[start,end,client?]], tags[[date,text,class]]]
 const rows=[
- ["構想","リサーチ・会社資料／求人票の確認",[[2,3]],[]],
- ["","仮説（マトリクス・8因子・ポジショニング）",[[2,3]],[[3,"提出","fd"]]],
- ["","新田様・ターゲット像のヒアリング",[[3,4]],[[3,"✓①","tp"]]],
- ["分析・設計","8因子分析（12/7）",[[4,4]],[]],
- ["","ポジショニングマップ（12/9）",[[4,4]],[]],
- ["","お打ち合わせ：マトリクス・8因子・PM（12/10 or 11）",[[4,4,1]],[[4,"✓②","tp"]]],
- ["","ストーリー設計（12/15）",[[5,5]],[]],
- ["","採用サイト情報設計（初稿12/17・完成12/22）",[[5,6]],[[6,"FIX","fd"]]],
- ["","採用Deck情報設計（初稿12/17・完成12/22）",[[5,6]],[[6,"FIX","fd"]]],
- ["撮影","撮影プラン・質問案",[[4,5]],[[5,"提出","fd"]]],
- ["","撮影・インタビュー（12/23）",[],[[6,"撮影","key"]]],
- ["","写真セレクト・記事執筆",[[8,9]],[]],
- ["","記事のご確認 → FIX",[[10,10,1]],[[10,"FIX","fd"]]],
- ["デザイン","コンセプト・ムードボード（初稿12/25・完成12/27）",[[6,6]],[]],
- ["","コンセプトのご提案（12/27 or 28）",[[7,7,1]],[[7,"✓③","tp"]]],
- ["","ビジュアルデザイン初稿（12/24〜1/8）",[[6,8]],[]],
- ["","1回目のご提案（1/11 or 12）→ 修正（〜1/17）",[[9,9]],[[9,"✓④","tp"]]],
- ["","2回目のご提案（1/18 or 19）→ FIX（1/20）",[[10,10,1]],[[10,"FIX","fd"]]],
- ["開発","実装・CMS構築（完成したページから、1/18〜）",[[10,11]],[]],
- ["","テスト・検収",[[11,11,1]],[[11,"✓⑤","tp"]]],
- ["","公開（採用サイト・採用Deck）",[],[[12,"2/1","key"]]],
+ ["構想","リサーチ・会社資料／求人票の確認",[["11/24","12/4"]],"11/24〜12/4"],
+ ["","仮説（マトリクス・8因子・ポジショニング）",[["11/24","12/4"]],"11/24〜12/4"],
+ ["","新田様インタビュー・ターゲット像のヒアリング",[["11/25","12/4"]],"11/25 インタビュー"],
+ ["分析・設計","8因子分析",[["12/1","12/7"]],"完成 12/7"],
+ ["","ポジショニングマップ",[["12/7","12/9"]],"完成 12/9"],
+ ["","お打ち合わせ（マトリクス・8因子・ポジショニング）",[["12/10","12/11",1]],"12/10 or 12/11"],
+ ["","ストーリー設計",[["12/10","12/15"]],"完成 12/15"],
+ ["","採用サイトの情報設計",[["12/14","12/22"]],"初稿 12/17 → 完成 12/22"],
+ ["","採用Deckの情報設計",[["12/14","12/22"]],"初稿 12/17 → 完成 12/22"],
+ ["撮影","撮影プラン・質問案",[["12/7","12/18"]],""],
+ ["","撮影・インタビュー",[],"",["12/23","12/23","key"]],
+ ["","写真セレクト・記事執筆",[["1/4","1/15"]],""],
+ ["","記事のご確認 → FIX",[["1/18","1/22",1]],""],
+ ["デザイン","デザインコンセプト・ムードボード",[["12/24","12/27"]],"初稿 12/25 → 完成 12/27"],
+ ["","デザインコンセプトのご提案",[["12/27","12/28",1]],"12/27 or 12/28"],
+ ["","ビジュアルデザイン（初稿）",[["12/24","1/8"]],"12/24〜1/8"],
+ ["","1回目のご提案 → 修正",[["1/11","1/12",1],["1/13","1/17"]],"ご提案 1/11 or 1/12 → 修正〜1/17"],
+ ["","2回目のご提案 → デザインFIX",[["1/18","1/19",1],["1/20","1/20",2]],"ご提案 1/18 or 1/19 → FIX 1/20"],
+ ["開発","実装・CMS構築（完成したページから）",[["1/18","1/31"]],"1/18〜"],
+ ["","テスト・検収",[["1/25","1/29",1]],""],
+ ["","公開（採用サイト・採用Deck）",[],"",["2/1","2/1","key"]],
 ];
 const g=document.getElementById('g');const R0=3;let h='';
 h+='<div style="grid-column:1/3;grid-row:1/3"></div>';
-let c=3;months.forEach(([m,n])=>{h+=`<div class="mh" style="grid-column:${c}/${c+n};grid-row:1">${m}</div>`;c+=n;});
-weeks.forEach((w,i)=>{h+=`<div class="wk" style="grid-column:${i+3};grid-row:2">${w}</div>`;});
+let c=3;months.forEach(([m,n])=>{h+=`<div class="mh" style="grid-column:${c}/${c+n*7};grid-row:1">${m}</div>`;c+=n*7;});
+weeks.forEach((w,i)=>{h+=`<div class="wk" style="grid-column:${i*7+3}/${i*7+10};grid-row:2">${w}</div>`;});
 const cats=[];rows.forEach((r,i)=>{if(r[0])cats.push([r[0],i,i]);else cats[cats.length-1][2]=i;});
 cats.forEach(([k,s,e])=>{h+=`<div class="cat" style="grid-column:1;grid-row:${s+R0}/${e+R0+1}">${k}</div>`;});
 rows.forEach((r,i)=>{const row=i+R0;
  h+=`<div class="lb" style="grid-column:2;grid-row:${row}">${r[1]}</div>`;
- for(let w=0;w<13;w++)h+=`<div class="cell${monthEnd.includes(w)?' mb':''}" style="grid-column:${w+3};grid-row:${row}"></div>`;
- r[2].forEach(([s,e,cl])=>{h+=`<div class="bar${cl?' c':''}" style="grid-column:${s+3}/${e+4};grid-row:${row}"></div>`;});
- r[3].forEach(([w,t,cl])=>{h+=`<div class="tag ${cl}" style="grid-column:${w+3};grid-row:${row}">${t}</div>`;});
+ for(let w=0;w<11;w++)h+=`<div class="cell${monthEnd.includes(w)?' mb':''}" style="grid-column:${w*7+3}/${w*7+10};grid-row:${row}"></div>`;
+ r[2].forEach(([s,e,cl])=>{h+=`<div class="bar${cl==1?' c':cl==2?' f':''}" style="grid-column:${d(s)+3}/${d(e)+4};grid-row:${row}"></div>`;});
+ if(r[3]){const st=d(r[2][0][0]),en=d(r[2][r[2].length-1][1]);const n=Math.ceil((r[3].length*6.4+12)/DW);
+  if(en+1+n<=77)h+=`<div class="nt" style="grid-column:${en+4}/${en+4+n};grid-row:${row}">${r[3]}</div>`;
+  else h+=`<div class="nt l" style="grid-column:${st+3-n}/${st+3};grid-row:${row}">${r[3]}</div>`;}
+ if(r[4]){const[t,txt,cl]=r[4];const n=5;const st=Math.max(0,Math.min(77-n,d(t)-2));h+=`<div class="tag ${cl}" style="grid-column:${st+3}/${st+n+3};grid-row:${row}">${txt}</div>`;}
 });
 g.innerHTML=h;
 const fit=()=>{const sl=document.querySelector('.slide');const sc=Math.min(1,(window.innerWidth-48)/1280);sl.style.transformOrigin='top left';sl.style.transform=`scale(${sc})`;sl.style.marginLeft=Math.max(0,(window.innerWidth-48-1280*sc)/2)+'px';document.body.style.height=(720*sc+48)+'px';};
